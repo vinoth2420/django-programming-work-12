@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student List</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <div class="container mt-5">
+        <!-- Dashboard Header -->
+        <div class="card shadow-lg border-0 mb-4">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h2 class="mb-0">🎓 Student Management System</h2>
+                <div class="d-flex align-items-center">
+                    <!-- Search Bar -->
+                   <form class="d-flex me-3" method="GET" action="">
+                        <input class="form-control me-2" type="search" name="q" placeholder="Search students..." aria-label="Search">
+                        <button class="btn btn-light" type="submit">🔍</button>
+                    </form>
+                    
+                    <!-- Add Student Button -->
+                    <a href="{% url 'add_student' %}" class="btn btn-warning">➕ Add Student</a>
+                </div>
+            </div>
+            <div class="card-body">
+                <!-- Dashboard Stats -->
+                <div class="row mb-4 text-center">
+                    <div class="col-md-4">
+                        <div class="alert alert-info">Total Students: {{ total_students }}</div>
+                    </div>
+                <div class="col-md-4">
+                    <div class="alert alert-success">Courses Offered: {{ total_courses }}</div>
+                </div>
+                <div class="col-md-4">
+                    <a href="{% url 'export_students_csv' %}" class="btn btn-outline-secondary">⬇️ Export CSV</a>
+                </div>
+            </div>
+
+                <!-- Student Table -->
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Roll</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>DOB</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td>{{ student.roll_number }}</td>
+                           <td>
+                                <a href="{% url 'student_detail' student.id %}" class="text-decoration-none">
+                                    {{ student.name }}
+                                </a>
+                            </td>
+                            <td>{{ student.email }}</td>
+                            <td>{{ student.course }}</td>
+                            <td>{{ student.date_of_birth }}</td>
+                            <td class="text-center">
+                                <a href="{% url 'edit_student' student.id %}" class="btn btn-sm btn-success">✏️ Edit</a>
+                                <a href="{% url 'delete_student' student.id %}" class="btn btn-sm btn-danger">🗑 Delete</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">No students found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-footer text-center text-muted">
+                © {{ now|date:"Y" }} Student Management System
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

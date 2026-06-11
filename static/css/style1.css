@@ -1,0 +1,28 @@
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+    min-height: 100vh;
+}
+
+.card-header {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.btn-success {
+    background-color: #2ecc71;
+    border: none;
+}
+.btn-success:hover {
+    background-color: #27ae60;
+}
+
+.btn-secondary {
+    background-color: #95a5a6;
+    border: none;
+}
+.btn-secondary:hover {
+    background-color: #7f8c8d;
+}
